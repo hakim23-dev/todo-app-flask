@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+    Tasks
+{%endblock%}
+
+{% block content %}
+    {% with messages=get_flashed_messages() %}
+        {% if messages%}
+            {% for msg in messages %}
+                <p> {{msg}} </p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form action="{{url_for('add')}}" method="post">
+        <div>
+            <label for="title">Titre de la tache</label>
+            <input type="text" name="title" id="title">
+            <button>Ajouter</button>
+            <button id="search">Chercher</button>
+        </div>
+    </form>
+
+    <table  border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>TITLE</th>
+                <th>DONE</th>
+                <th colspan="2">Outils</th>
+            </tr>
+        </thead>
+        <tbody id="tasks">
+            {% if tasks %}
+                {%for task in tasks%}
+                    <tr>
+                        <td>{{task.id}} </td>
+                        <td>{{task.title}}</td>
+                        <td>{{"Done" if task.done else "Not yet"}}</td>
+                        <td>
+                            <form action="{{url_for('update_task',task_id=task.id)}}" method="get">
+                                <button>Terminer</button>
+                            </form>
+                        </td>
+                        <td>
+                            <form action="{{url_for('delete_task',task_id=task.id)}}" method="get">
+                                <button>Supprimer</button>
+                            </form>
+                        </td>
+                    </tr>
+                {%endfor%}
+                {% else %}
+                <tr>
+                    <td colspan="3">Aucune tâche pour le moment</td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+
+{%endblock%}
