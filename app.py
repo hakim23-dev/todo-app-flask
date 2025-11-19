@@ -21,7 +21,9 @@ def add():
             flash("le titre ne doit pas etre vide")
             return redirect(url_for("index"))
         else:
-            new_task={"id":int(len(tasks)+1),"title":title,"done":False}
+            max_id = max(task["id"] for task in tasks)
+            new_id = max_id + 1
+            new_task={"id":int(new_id),"title":title,"done":False}
             tasks.append(new_task)
             return redirect("/")
 

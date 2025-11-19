@@ -13,50 +13,52 @@
             {% endfor %}
         {% endif %}
     {% endwith %}
-
-    <form action="{{url_for('add')}}" method="post">
+    <p class="error-msg"></p>
+    <form action="{{url_for('add')}}" method="post" id="search-form">
         <div>
-            <label for="title">Titre de la tache</label>
+            <label for="title">Titre de la tache : </label>
             <input type="text" name="title" id="title">
-            <button>Ajouter</button>
-            <button id="search">Chercher</button>
+            <button class="form-btn btn-add">Ajouter</button>
+            <button id="search" type="submit" class="form-btn btn-search">Chercher</button>
         </div>
     </form>
 
-    <table  border="1">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>TITLE</th>
-                <th>DONE</th>
-                <th colspan="2">Outils</th>
-            </tr>
-        </thead>
-        <tbody id="tasks">
-            {% if tasks %}
-                {%for task in tasks%}
-                    <tr>
-                        <td>{{task.id}} </td>
-                        <td>{{task.title}}</td>
-                        <td>{{"Done" if task.done else "Not yet"}}</td>
-                        <td>
-                            <form action="{{url_for('update_task',task_id=task.id)}}" method="get">
-                                <button>Terminer</button>
-                            </form>
-                        </td>
-                        <td>
-                            <form action="{{url_for('delete_task',task_id=task.id)}}" method="get">
-                                <button>Supprimer</button>
-                            </form>
-                        </td>
-                    </tr>
-                {%endfor%}
-                {% else %}
+    <div class="table-container">
+        <table  border="1" class="data-table">
+            <thead>
                 <tr>
-                    <td colspan="3">Aucune tâche pour le moment</td>
+                    <th>ID</th>
+                    <th>TITLE</th>
+                    <th>DONE</th>
+                    <th colspan="2">Outils</th>
                 </tr>
-            {% endif %}
-        </tbody>
-    </table>
+            </thead>
+            <tbody id="tasks">
+                {% if tasks %}
+                    {%for task in tasks%}
+                        <tr>
+                            <td class="task-id">{{task.id}} </td>
+                            <td class="tasks-title">{{task.title}}</td>
+                            <td class="task-done">{{"Done" if task.done else "Not yet"}}</td>
+                            <td>
+                                <form action="{{url_for('update_task',task_id=task.id)}}" method="GET">
+                                    <button class="btn btn-edit">Terminer</button>
+                                </form>
+                            </td>
+                            <td>
+                                <form action="{{url_for('delete_task',task_id=task.id)}}" method="GET">
+                                    <button id="delete-button" class="btn btn-delete">Supprimer</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {%endfor%}
+                    {% else %}
+                    <tr>
+                        <td colspan="3">Aucune tâche pour le moment</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
 
 {%endblock%}
